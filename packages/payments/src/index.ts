@@ -164,7 +164,10 @@ export function createStripePayments(env: Env): Payments {
       ).catch((err: AggregateError) => {
         throw err.errors[0];
       });
-      if (event.type === "checkout.session.completed") {
+      if (
+        event.type === "checkout.session.completed" ||
+        event.type === "checkout.session.async_payment_succeeded"
+      ) {
         const session = event.data.object;
         const agent_id = session.metadata?.agent_id;
         if (event.account || session.currency !== "usd" || session.payment_status !== "paid") return null;

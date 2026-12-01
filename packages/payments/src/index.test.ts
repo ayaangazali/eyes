@@ -899,9 +899,13 @@ describe("createStripePayments().parseWebhook", () => {
       type,
       data: { object },
     });
-  const session = (fields: Record<string, unknown> = {}, account?: string) =>
+  const session = (
+    fields: Record<string, unknown> = {},
+    account?: string,
+    type = "checkout.session.completed",
+  ) =>
     event(
-      "checkout.session.completed",
+      type,
       {
         id: "cs_test_a1",
         object: "checkout.session",
@@ -954,6 +958,20 @@ describe("createStripePayments().parseWebhook", () => {
       type: "topup.completed",
       payer_email: null,
     });
+  });
+
+  it("credits a delayed Checkout payment only after it settles", async () => {
+    const pending = session({ payment_status: "unpaid" });
+    expect(await payments.parseWebhook(pending, sign(pending))).toBeNull();
+
+    const settled = session({}, undefined, "checkout.session.async_payment_succeeded");
+    const completed = session();
+    expect(await payments.parseWebhook(settled, sign(settled))).toEqual(
+      await payments.parseWebhook(completed, sign(completed)),
+    );
+
+    const failed = session({ payment_status: "unpaid" }, undefined, "checkout.session.async_payment_failed");
+    expect(await payments.parseWebhook(failed, sign(failed))).toBeNull();
   });
 
   it("rejects a tampered body and a missing signature", async () => {
