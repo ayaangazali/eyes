@@ -8,7 +8,7 @@
   "dependencies": {
     "@eyes/core": "workspace:*",
     "@eyes/ui": "workspace:*",
-    "hono": "4.13.19",
+    "hono": "4.13.23",
     "stripe": "23.2.0"
   }
 }
