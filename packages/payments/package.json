@@ -9,6 +9,6 @@
     "@eyes/core": "workspace:*",
     "@eyes/ui": "workspace:*",
     "hono": "4.13.19",
-    "stripe": "23.2.0"
+    "stripe": "23.3.0"
   }
 }
