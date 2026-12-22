@@ -7,7 +7,7 @@
   },
   "dependencies": {
     "@eyes/core": "workspace:*",
-    "@inkbox/sdk": "0.7.40",
+    "@inkbox/sdk": "0.7.59",
     "@primitivedotdev/sdk": "2.7.1",
     "hono": "4.13.19"
   }
